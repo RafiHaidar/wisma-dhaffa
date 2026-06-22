@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisma Dhaffa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ─ TOKENS ─────────────────────────────────────────────────── */
+:root{
+  --f:'Inter',sans-serif; --fh:'Plus Jakarta Sans',sans-serif;
+  --teal:#00C9A7;--teal2:#00A88C;--teal-bg:#E0FDF7;--teal-t:#00785E;
+  --blue:#3B82F6;--blue-bg:#EFF6FF;--blue-t:#1D4ED8;
+  --amber:#F59E0B;--amber-bg:#FFFBEB;--amber-t:#92400E;
+  --coral:#F43F5E;--coral-bg:#FFF1F2;--coral-t:#BE123C;
+  --violet:#8B5CF6;--violet-bg:#F5F3FF;--violet-t:#5B21B6;
+  --green:#22C55E;--green-bg:#F0FDF4;--green-t:#15803D;
+  --red:#EF4444;--red-bg:#FEF2F2;--red-t:#B91C1C;
+  --orange:#FB923C;--orange-bg:#FFF7ED;--orange-t:#C2410C;
+
+  /* light */
+  --bg:#F1F5F9;--bg2:#E2E8F0;
+  --card:#FFFFFF;--card2:#F8FAFC;
+  --nav-bg:#0F172A;--nav-active:#00C9A7;--nav-text:rgba(255,255,255,.55);--nav-text-a:#0F172A;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --t1:#0F172A;--t2:#475569;--t3:#94A3B8;
+  --sw:230px;--sm:60px;
+  --r:10px;--rl:14px;--rxl:18px;
+}
+[data-theme=dark]{
+  --bg:#0D1117;--bg2:#161B22;
+  --card:#1C2333;--card2:#21293B;
+  --nav-bg:#0A0F1E;--nav-text:rgba(255,255,255,.45);
+  --border:#2A3547;--border2:#3B4A63;
+  --t1:#E2E8F0;--t2:#94A3B8;--t3:#4A5568;
+  --teal-bg:rgba(0,201,167,.12);--teal-t:#4EDDC4;
+  --blue-bg:rgba(59,130,246,.12);--blue-t:#93C5FD;
+  --amber-bg:rgba(245,158,11,.12);--amber-t:#FCD34D;
+  --coral-bg:rgba(244,63,94,.12);--coral-t:#FB7185;
+  --violet-bg:rgba(139,92,246,.12);--violet-t:#C4B5FD;
+  --green-bg:rgba(34,197,94,.12);--green-t:#86EFAC;
+  --red-bg:rgba(239,68,68,.12);--red-t:#FCA5A5;
+  --orange-bg:rgba(251,146,60,.12);--orange-t:#FDBA74;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--t1);font-size:14px;line-height:1.5;transition:background .25s,color .25s}
+
+/* ─ SIDEBAR ─────────────────────────────────────────────────── */
+.sidebar{width:var(--sw);flex-shrink:0;background:var(--nav-bg);display:flex;flex-direction:column;transition:width .25s cubic-bezier(.4,0,.2,1);position:fixed;height:100vh;z-index:50;overflow:hidden}
+.sidebar.mini{width:var(--sm)}
+.sb-logo{padding:18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);min-height:66px;position:relative}
+.sb-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--blue));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.sb-texts{overflow:hidden;white-space:nowrap;opacity:1;transition:opacity .2s}
+.sidebar.mini .sb-texts{opacity:0;pointer-events:none;width:0}
+.sb-name{font-family:var(--fh);font-size:14px;font-weight:800;color:#fff;letter-spacing:-.2px}
+.sb-sub{font-size:10px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-toggle{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--bg);color:#fff;font-size:13px;z-index:55;transition:transform .25s}
+.sidebar.mini .sb-toggle{transform:translateY(-50%) rotate(180deg)}
+.sb-nav{padding:10px 8px;flex:1;overflow-y:auto;overflow-x:hidden}
+.sb-nav::-webkit-scrollbar{width:3px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+.sb-section{font-size:9px;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:.1em;text-transform:uppercase;padding:10px 10px 4px;white-space:nowrap;transition:opacity .15s}
+.sidebar.mini .sb-section{opacity:0;height:0;padding:0;overflow:hidden}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);cursor:pointer;color:var(--nav-text);font-size:13px;font-weight:500;margin-bottom:2px;transition:all .15s;white-space:nowrap;position:relative;overflow:hidden}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.nav-item.active{background:var(--teal);color:#fff;font-weight:600}
+.nav-item.active .ni{color:#fff}
+.ni{font-size:19px;flex-shrink:0;width:21px;text-align:center;transition:color .15s}
+.nl{overflow:hidden;transition:opacity .2s;white-space:nowrap}
+.sidebar.mini .nl{opacity:0;width:0}
+.nb{background:var(--coral);color:#fff;font-size:9px;padding:2px 5px;border-radius:20px;font-weight:700;margin-left:auto;flex-shrink:0;transition:opacity .2s}
+.sidebar.mini .nb{opacity:0}
+.sb-foot{padding:8px 8px 12px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* ─ MAIN ─────────────────────────────────────────────────────── */
+.app{display:flex}
+.main{flex:1;margin-left:var(--sw);transition:margin-left .25s cubic-bezier(.4,0,.2,1);min-height:100vh;display:flex;flex-direction:column}
+.main.mini{margin-left:var(--sm)}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;transition:background .25s}
+.tb-left .tb-title{font-family:var(--fh);font-size:17px;font-weight:700}
+.tb-left .tb-sub{font-size:11px;color:var(--t3)}
+.tb-right{display:flex;align-items:center;gap:8px}
+.tb-date{font-size:11px;color:var(--t3);background:var(--card2);border:1px solid var(--border);padding:5px 10px;border-radius:20px}
+.theme-btn{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:17px;transition:all .15s}
+.theme-btn:hover{background:var(--amber-bg);color:var(--amber-t);border-color:var(--amber)}
+.content{padding:22px 24px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* ─ METRICS ──────────────────────────────────────────────────── */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.metric{background:var(--card);border-radius:var(--rl);padding:16px 18px;border:1px solid var(--border);position:relative;overflow:hidden}
+.metric::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:2px 2px 0 0}
+.m-teal::after{background:linear-gradient(90deg,var(--teal),var(--blue))}
+.m-blue::after{background:var(--blue)}
+.m-green::after{background:var(--green)}
+.m-amber::after{background:var(--amber)}
+.m-coral::after{background:var(--coral)}
+.m-violet::after{background:var(--violet)}
+.m-orange::after{background:var(--orange)}
+.m-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:10px}
+.m-teal .m-icon{background:var(--teal-bg);color:var(--teal-t)}
+.m-blue .m-icon{background:var(--blue-bg);color:var(--blue-t)}
+.m-green .m-icon{background:var(--green-bg);color:var(--green-t)}
+.m-amber .m-icon{background:var(--amber-bg);color:var(--amber-t)}
+.m-coral .m-icon{background:var(--coral-bg);color:var(--coral-t)}
+.m-violet .m-icon{background:var(--violet-bg);color:var(--violet-t)}
+.m-orange .m-icon{background:var(--orange-bg);color:var(--orange-t)}
+.m-val{font-family:var(--fh);font-size:21px;font-weight:700;line-height:1;margin-bottom:3px}
+.m-label{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.m-sub{font-size:11px;color:var(--t2);margin-top:3px}
+
+/* ─ CARDS ────────────────────────────────────────────────────── */
+.card{background:var(--card);border-radius:var(--rl);border:1px solid var(--border);padding:18px 20px;margin-bottom:16px;transition:background .25s}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.c-title{font-family:var(--fh);font-size:14px;font-weight:700}
+.c-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ─ TABLE ────────────────────────────────────────────────────── */
+.tw{border-radius:var(--rl);border:1px solid var(--border);overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 14px;font-size:10px;font-weight:700;color:var(--t3);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.07em;background:var(--card2)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--card2)}
+
+/* ─ BUTTONS ──────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--card);color:var(--t1);font-family:var(--f);transition:all .15s;white-space:nowrap;line-height:1.4}
+.btn:hover{background:var(--card2)}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#00A3D4);border-color:var(--teal);color:#fff;font-weight:600}
+.btn-primary:hover{background:linear-gradient(135deg,var(--teal2),#0088B3);border-color:var(--teal2)}
+.btn-green{background:var(--green-bg);border-color:#86EFAC;color:var(--green-t)}
+.btn-green:hover{background:#DCFCE7}
+.btn-amber{background:var(--amber-bg);border-color:#FCD34D;color:var(--amber-t)}
+.btn-danger{background:var(--red-bg);border-color:#FCA5A5;color:var(--red-t)}
+.btn-danger:hover{background:#FEE2E2}
+.btn-violet{background:var(--violet-bg);border-color:#C4B5FD;color:var(--violet-t)}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn-xs{padding:3px 8px;font-size:11px;border-radius:6px}
+.btn i{font-size:15px}
+
+/* ─ BADGES ───────────────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700}
+.bg-green{background:var(--green-bg);color:var(--green-t)}
+.bg-amber{background:var(--amber-bg);color:var(--amber-t)}
+.bg-red{background:var(--red-bg);color:var(--red-t)}
+.bg-blue{background:var(--blue-bg);color:var(--blue-t)}
+.bg-violet{background:var(--violet-bg);color:var(--violet-t)}
+.bg-orange{background:var(--orange-bg);color:var(--orange-t)}
+.bg-gray{background:var(--card2);color:var(--t2);border:1px solid var(--border)}
+.bg-teal{background:var(--teal-bg);color:var(--teal-t)}
+
+/* ─ TENANT CARDS ─────────────────────────────────────────────── */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.tc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
+.tc:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(0,201,167,.1);transform:translateY(-1px)}
+.tc:hover::before{background:var(--teal)}
+.tc-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.av-teal{background:var(--teal-bg);color:var(--teal-t)}
+.av-blue{background:var(--blue-bg);color:var(--blue-t)}
+.av-amber{background:var(--amber-bg);color:var(--amber-t)}
+.av-purple{background:var(--violet-bg);color:var(--violet-t)}
+.av-coral{background:var(--coral-bg);color:var(--coral-t)}
+.av-green{background:var(--green-bg);color:var(--green-t)}
+.tc-name{font-size:14px;font-weight:700}
+.tc-rm{font-size:11px;color:var(--t3);margin-top:1px}
+.tc-body{display:flex;align-items:center;gap:10px}
+.tc-info{flex:1;display:flex;flex-direction:column;gap:5px}
+.tc-row{display:flex;justify-content:space-between;font-size:12px}
+.tc-row span:first-child{color:var(--t3)}
+.tc-row span:last-child{font-weight:500}
+.ring{position:relative;width:58px;height:58px;flex-shrink:0}
+.ring svg{position:absolute}
+.ring-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ring-d{font-size:13px;font-weight:800;line-height:1}
+.ring-l{font-size:9px;color:var(--t3)}
+
+/* ─ ROOM GRID ────────────────────────────────────────────────── */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.rbox{border-radius:10px;padding:10px;text-align:center;border:1.5px solid transparent;transition:all .15s;cursor:default}
+.rbox.terisi{background:var(--red-bg);border-color:#FCA5A5}
+.rbox.kosong{background:var(--green-bg);border-color:#86EFAC}
+.rbox .rnum{font-size:15px;font-weight:800}
+.rbox.terisi .rnum{color:var(--red-t)}
+.rbox.kosong .rnum{color:var(--green-t)}
+.rbox .rsts{font-size:10px;font-weight:600;margin-top:2px}
+.rbox.terisi .rsts{color:var(--red-t)}
+.rbox.kosong .rsts{color:var(--green-t)}
+
+/* ─ SEARCH & TOPBAR ──────────────────────────────────────────── */
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.sbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:7px 12px;max-width:270px;flex:1}
+.sbar i{color:var(--t3);font-size:16px;flex-shrink:0}
+.sbar input{border:none;background:none;font-size:13px;padding:0;outline:none;flex:1;color:var(--t1);font-family:var(--f)}
+.sbar input::placeholder{color:var(--t3)}
+select.fsel{font-family:var(--f);font-size:13px;border:1px solid var(--border2);border-radius:var(--r);padding:7px 10px;background:var(--card);color:var(--t1);outline:none;cursor:pointer}
+
+/* ─ FORMS ────────────────────────────────────────────────────── */
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
+.fg input,.fg select,.fg textarea{font-family:var(--f);font-size:13px;border:1px solid var(--border2);border-radius:var(--r);padding:9px 11px;background:var(--card);color:var(--t1);width:100%;outline:none;transition:border .15s,box-shadow .15s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,201,167,.12)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ─ MODALS ───────────────────────────────────────────────────── */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;backdrop-filter:blur(4px)}
+.ovl.open{display:flex}
+.modal{background:var(--card);border-radius:var(--rxl);padding:22px 26px;width:500px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 70px rgba(0,0,0,.3)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-title{font-family:var(--fh);font-size:16px;font-weight:700}
+.xbtn{background:var(--card2);border:1px solid var(--border);cursor:pointer;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:16px;transition:all .15s}
+.xbtn:hover{background:var(--red-bg);color:var(--red-t);border-color:var(--red)}
+.fa{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.divider{height:1px;background:var(--border);margin:14px 0}
+
+/* ─ UPLOAD ───────────────────────────────────────────────────── */
+.uarea{border:2px dashed var(--border2);border-radius:var(--r);padding:18px;text-align:center;cursor:pointer;transition:all .15s;position:relative}
+.uarea:hover,.uarea.over{border-color:var(--teal);background:var(--teal-bg)}
+.uarea input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.uarea i{font-size:26px;color:var(--t3);display:block;margin-bottom:6px}
+.uarea p{font-size:12px;color:var(--t3)}
+.proof-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--teal-t);background:var(--teal-bg);border:1px solid var(--teal);padding:3px 9px;border-radius:20px;text-decoration:none;font-weight:600}
+
+/* ─ WA BOX ───────────────────────────────────────────────────── */
+.wabox{background:linear-gradient(135deg,#E8F5E9,#F1F8E9);border:1px solid #A5D6A7;border-radius:var(--rl);padding:16px;margin-top:14px}
+[data-theme=dark] .wabox{background:rgba(37,211,102,.07);border-color:rgba(37,211,102,.2)}
+.wa-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.wa-ico{width:30px;height:30px;background:#25D366;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.wa-title{font-weight:700;font-size:13px;color:#1B5E20}
+[data-theme=dark] .wa-title{color:#86EFAC}
+.wa-msg{font-size:12px;background:var(--card);border-radius:var(--r);padding:10px 12px;border:1px solid #C8E6C9;white-space:pre-wrap;line-height:1.6;color:var(--t1);margin-bottom:10px;min-height:80px}
+.wa-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ─ ANGSURAN ─────────────────────────────────────────────────── */
+.ang-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--card2);border-radius:var(--r);margin-bottom:6px;font-size:12px}
+.ang-left{display:flex;align-items:center;gap:8px}
+.ang-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.prog-wrap{margin:10px 0}
+.prog-bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .5s}
+
+/* ─ TOAST ────────────────────────────────────────────────────── */
+.toasts{position:fixed;top:18px;right:18px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 15px;font-size:13px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.15);min-width:230px;animation:tin .3s ease;color:var(--t1)}
+.toast.ok{border-left:4px solid var(--green)}
+.toast.err{border-left:4px solid var(--red)}
+.toast.info{border-left:4px solid var(--teal)}
+@keyframes tin{from{transform:translateX(70px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ─ PULSE ────────────────────────────────────────────────────── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse{animation:pulse 1.4s infinite}
+
+/* ─ EMPTY ────────────────────────────────────────────────────── */
+.empty{text-align:center;padding:44px 20px;color:var(--t3)}
+.empty i{font-size:40px;display:block;margin-bottom:10px;opacity:.3}
+
+/* ─ MISC ─────────────────────────────────────────────────────── */
+.proof-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--teal-t);text-decoration:none;font-weight:600}
+.section-lbl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;background:var(--card2);border-radius:var(--r);font-size:13px}
+.info-item .ik{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.05em}
+.info-item .iv{font-weight:600;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ SIDEBAR ════════════════════════════════════════════════════ -->
+<nav class="sidebar" id="sb">
+  <div class="sb-logo">
+    <div class="sb-icon"><i class="ti ti-building"></i></div>
+    <div class="sb-texts">
+      <div class="sb-name">Wisma Dhaffa</div>
+      <div class="sb-sub">Manajemen kos-kosan</div>
+    </div>
+    <div class="sb-toggle" id="sb-toggle" onclick="toggleSb()"><i class="ti ti-chevron-left" id="toggle-ic"></i></div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">Menu utama</div>
+    <div class="nav-item active" onclick="go('dashboard',this)"><i class="ti ti-layout-dashboard ni"></i><span class="nl">Dashboard</span></div>
+    <div class="nav-item" onclick="go('tenants',this)"><i class="ti ti-users ni"></i><span class="nl">Penghuni</span><span class="nb" id="nb-t">0</span></div>
+    <div class="nav-item" onclick="go('rooms',this)"><i class="ti ti-door ni"></i><span class="nl">Kamar</span></div>
+    <div class="nav-item" onclick="go('billing',this)"><i class="ti ti-receipt ni"></i><span class="nl">Tagihan</span><span class="nb" id="nb-b" style="display:none">0</span></div>
+    <div class="sb-section">Laporan</div>
+    <div class="nav-item" onclick="go('finance',this)"><i class="ti ti-chart-bar ni"></i><span class="nl">Keuangan</span></div>
+  </div>
+  <div class="sb-foot">
+    <div class="nav-item" onclick="reloadAll()"><i class="ti ti-refresh ni"></i><span class="nl">Refresh data</span></div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ════════════════════════════════════════════════════════ -->
+<div class="main" id="main">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-title" id="pt">Dashboard</div>
+      <div class="tb-sub" id="ps">Ringkasan Wisma Dhaffa</div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-date" id="tdate"></div>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Ganti mode terang/gelap">
+        <i class="ti ti-sun" id="theme-ic"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="metrics" id="dm"></div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div><div class="c-title">Pendapatan bulanan</div><div class="c-sub">6 bulan terakhir</div></div></div>
+          <div style="position:relative;height:185px"><canvas id="ic" role="img" aria-label="Grafik pendapatan"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="c-title">Sewa hampir berakhir</div></div>
+          <div id="exp-list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="c-title">Status kamar</div></div>
+        <div class="rgrid" id="room-grid"></div>
+      </div>
+    </div>
+
+    <!-- TENANTS -->
+    <div class="page" id="page-tenants">
+      <div class="toprow">
+        <div class="sbar"><i class="ti ti-search"></i><input id="ts" oninput="renderTenants()" placeholder="Cari nama / kamar..."></div>
+        <button class="btn btn-primary" onclick="openTenantModal()"><i class="ti ti-plus"></i> Tambah penghuni</button>
+      </div>
+      <div class="tgrid" id="tgrid"></div>
+    </div>
+
+    <!-- ROOMS -->
+    <div class="page" id="page-rooms">
+      <div class="toprow">
+        <div></div>
+        <button class="btn btn-primary" onclick="openRoomModal()"><i class="ti ti-plus"></i> Tambah kamar</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>No.</th><th>Tipe</th><th>Lt</th><th>Harga/bulan</th><th>Fasilitas</th><th>Status</th><th>Penghuni</th><th>Aksi</th></tr></thead>
+          <tbody id="rtbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BILLING -->
+    <div class="page" id="page-billing">
+      <div class="toprow">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="sbar"><i class="ti ti-search"></i><input id="bs" oninput="renderBills()" placeholder="Cari penghuni..."></div>
+          <select class="fsel" id="bf" onchange="renderBills()">
+            <option value="">Semua status</option>
+            <option value="belum bayar">Belum bayar</option>
+            <option value="angsur">Angsur</option>
+            <option value="lunas">Lunas</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="openBillModal()"><i class="ti ti-plus"></i> Buat tagihan</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Penghuni</th><th>Kamar</th><th>Bulan</th><th>Jenis</th><th>Tagihan</th><th>Terbayar</th><th>Status</th><th>Jatuh tempo</th><th>Bukti</th><th>Aksi</th></tr></thead>
+          <tbody id="btbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="page" id="page-finance">
+      <div class="g3" id="fm" style="margin-bottom:16px"></div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div><div class="c-title">Pemasukan vs Pengeluaran</div><div class="c-sub">6 bulan terakhir</div></div></div>
+          <div style="position:relative;height:195px"><canvas id="fc" role="img" aria-label="Grafik keuangan"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="c-title">Status tagihan</div></div>
+          <div style="position:relative;height:195px"><canvas id="bc" role="img" aria-label="Donut tagihan"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <div class="c-title">Riwayat transaksi</div>
+          <button class="btn btn-sm" onclick="openExpModal()"><i class="ti ti-plus"></i> Catat pengeluaran</button>
+        </div>
+        <div class="tw" style="margin:0">
+          <table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Tipe</th><th>Nominal</th><th>Aksi</th></tr></thead>
+          <tbody id="ttbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<!-- ══ MODAL: TENANT ════════════════════════════════════════════════ -->
+<div class="ovl" id="m-tenant">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title" id="mt-title">Tambah penghuni</div><button class="xbtn" onclick="cm('m-tenant')"><i class="ti ti-x"></i></button></div>
+    <input type="hidden" id="t-id">
+    <div class="fgrid">
+      <div class="fg"><label>Nama lengkap *</label><input id="t-name" placeholder="Nama lengkap penghuni"></div>
+      <div class="fg"><label>No. telepon</label><input id="t-phone" placeholder="08xx-xxxx-xxxx"></div>
+      <div class="fg"><label>NIK / No. KTP</label><input id="t-nik" placeholder="16 digit"></div>
+      <div class="fg"><label>Kamar *</label><select id="t-room"><option value="">Pilih kamar...</option></select></div>
+      <div class="fg"><label>Tanggal masuk *</label><input id="t-checkin" type="date"></div>
+      <div class="fg"><label>Durasi sewa (bulan) *</label><input id="t-dur" type="number" min="1" max="36" value="1"></div>
+      <div class="fg full"><label>Catatan</label><input id="t-notes" placeholder="Pekerjaan, info lain..."></div>
+    </div>
+    <div class="fa"><button class="btn" onclick="cm('m-tenant')">Batal</button><button class="btn btn-primary" onclick="saveTenant()"><i class="ti ti-device-floppy"></i> Simpan</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: TENANT DETAIL ═════════════════════════════════════════ -->
+<div class="ovl" id="m-detail">
+  <div class="modal" style="width:540px">
+    <div class="modal-hd"><div class="modal-title">Detail penghuni</div><button class="xbtn" onclick="cm('m-detail')"><i class="ti ti-x"></i></button></div>
+    <div id="m-detail-body"></div>
+    <div id="m-detail-wa"></div>
+    <div class="fa">
+      <button class="btn btn-danger btn-sm" id="d-del"><i class="ti ti-trash"></i> Hapus</button>
+      <button class="btn btn-sm" id="d-edit"><i class="ti ti-edit"></i> Edit</button>
+      <button class="btn" onclick="cm('m-detail')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: ROOM ══════════════════════════════════════════════════ -->
+<div class="ovl" id="m-room">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title" id="mr-title">Tambah kamar</div><button class="xbtn" onclick="cm('m-room')"><i class="ti ti-x"></i></button></div>
+    <input type="hidden" id="r-id">
+    <div class="fgrid">
+      <div class="fg"><label>Nomor kamar *</label><input id="r-num" placeholder="101"></div>
+      <div class="fg"><label>Tipe</label><select id="r-type"><option>Standar</option><option>Deluxe</option><option>VIP</option></select></div>
+      <div class="fg"><label>Harga/bulan (Rp) *</label><input id="r-price" type="number" placeholder="1200000"></div>
+      <div class="fg"><label>Lantai</label><input id="r-floor" type="number" value="1" min="1"></div>
+      <div class="fg full"><label>Fasilitas</label><input id="r-fac" placeholder="AC, WiFi, TV..."></div>
+    </div>
+    <div class="fa"><button class="btn" onclick="cm('m-room')">Batal</button><button class="btn btn-primary" onclick="saveRoom()"><i class="ti ti-device-floppy"></i> Simpan</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: BILL ══════════════════════════════════════════════════ -->
+<div class="ovl" id="m-bill">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Buat tagihan</div><button class="xbtn" onclick="cm('m-bill')"><i class="ti ti-x"></i></button></div>
+    <div class="fgrid">
+      <div class="fg"><label>Penghuni *</label><select id="b-ten" onchange="autoAmt()"><option value="">Pilih penghuni...</option></select></div>
+      <div class="fg"><label>Jenis tagihan</label>
+        <select id="b-type" onchange="autoAmt()">
+          <option>Sewa bulanan</option><option>Listrik</option><option>Air</option>
+          <option>Internet</option><option>Kebersihan</option><option>Lain-lain</option>
+        </select>
+      </div>
+      <div class="fg"><label>Nominal (Rp) *</label><input id="b-amt" type="number" placeholder="1200000"></div>
+      <div class="fg"><label>Bulan tagihan</label><input id="b-month" type="month"></div>
+      <div class="fg"><label>Jatuh tempo</label><input id="b-due" type="date"></div>
+      <div class="fg"><label>Catatan</label><input id="b-notes" placeholder="Keterangan..."></div>
+    </div>
+    <div class="fa"><button class="btn" onclick="cm('m-bill')">Batal</button><button class="btn btn-primary" onclick="saveBill()"><i class="ti ti-device-floppy"></i> Simpan</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: BILL DETAIL ══════════════════════════════════════════ -->
+<div class="ovl" id="m-bdetail">
+  <div class="modal" style="width:540px">
+    <div class="modal-hd"><div class="modal-title">Detail & kelola tagihan</div><button class="xbtn" onclick="cm('m-bdetail')"><i class="ti ti-x"></i></button></div>
+    <div id="bd-body"></div>
+    <div class="fa"><button class="btn" onclick="cm('m-bdetail')">Tutup</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: ANGSURAN ════════════════════════════════════════════ -->
+<div class="ovl" id="m-ang">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Tambah angsuran</div><button class="xbtn" onclick="cm('m-ang')"><i class="ti ti-x"></i></button></div>
+    <input type="hidden" id="ang-bid">
+    <div id="ang-info" style="margin-bottom:14px"></div>
+    <div class="fgrid">
+      <div class="fg"><label>Nominal angsuran (Rp) *</label><input id="ang-amt" type="number" placeholder="500000"></div>
+      <div class="fg"><label>Tanggal bayar</label><input id="ang-date" type="date"></div>
+      <div class="fg full"><label>Catatan</label><input id="ang-notes" placeholder="Keterangan..."></div>
+    </div>
+    <div class="fa"><button class="btn" onclick="cm('m-ang')">Batal</button><button class="btn btn-primary" onclick="saveAngsuran()"><i class="ti ti-device-floppy"></i> Simpan</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: EXPENSE ══════════════════════════════════════════════ -->
+<div class="ovl" id="m-exp">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-title">Catat pengeluaran</div><button class="xbtn" onclick="cm('m-exp')"><i class="ti ti-x"></i></button></div>
+    <div class="fgrid">
+      <div class="fg full"><label>Keterangan *</label><input id="e-desc" placeholder="Tagihan listrik PLN..."></div>
+      <div class="fg"><label>Nominal (Rp) *</label><input id="e-amt" type="number" placeholder="500000"></div>
+      <div class="fg"><label>Tanggal</label><input id="e-date" type="date"></div>
+      <div class="fg full"><label>Kategori</label>
+        <select id="e-cat"><option>Utilitas</option><option>Perawatan</option><option>Renovasi</option><option>Kebersihan</option><option>Administrasi</option><option>Operasional</option><option>Lain-lain</option></select>
+      </div>
+    </div>
+    <div class="fa"><button class="btn" onclick="cm('m-exp')">Batal</button><button class="btn btn-primary" onclick="saveExp()"><i class="ti ti-device-floppy"></i> Simpan</button></div>
+  </div>
+</div>
+
+<script>
+/* ─ STATE ─────────────────────────────────────────────────────── */
+let T=[],R=[],B=[],E=[],S={};
+let _ic,_fc,_bc;
+const MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+
+/* ─ UTILS ─────────────────────────────────────────────────────── */
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const fd=d=>{if(!d)return'-';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
+const fds=d=>{if(!d)return'-';const dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('id-ID',{day:'numeric',month:'short'})};
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+const dl=t=>{const co=new Date(t.checkin);co.setMonth(co.getMonth()+parseInt(t.duration));return Math.ceil((co-new Date())/86400000)};
+const co=t=>{const d=new Date(t.checkin);d.setMonth(d.getMonth()+parseInt(t.duration));return d.toISOString().split('T')[0]};
+const pct=(a,b)=>b?Math.max(0,Math.min(100,a/b*100)):0;
+
+function toast(msg,type='ok'){
+  const w=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  const ic={'ok':'circle-check','err':'alert-circle','info':'info-circle'}[type]||'info-circle';
+  const cl={'ok':'var(--green-t)','err':'var(--red-t)','info':'var(--teal-t)'}[type];
+  el.innerHTML=`<i class="ti ti-${ic}" style="font-size:18px;color:${cl};flex-shrink:0"></i>${msg}`;
+  w.appendChild(el);
+  setTimeout(()=>el.remove(),3800);
+}
+
+async function api(url,method='GET',body=null){
+  const o={method,headers:{}};
+  if(body&&!(body instanceof FormData)){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
+  else if(body){o.body=body;}
+  const r=await fetch(url,o);
+  return r.json();
+}
+
+/* ─ SIDEBAR ───────────────────────────────────────────────────── */
+let mini=false;
+function toggleSb(){
+  mini=!mini;
+  document.getElementById('sb').classList.toggle('mini',mini);
+  document.getElementById('main').classList.toggle('mini',mini);
+}
+
+/* ─ THEME ─────────────────────────────────────────────────────── */
+function toggleTheme(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('theme-ic').className=dark?'ti ti-sun':'ti ti-moon';
+  localStorage.setItem('wd-theme',dark?'light':'dark');
+}
+(()=>{
+  const t=localStorage.getItem('wd-theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('theme-ic').className=t==='dark'?'ti ti-moon':'ti ti-sun';
+})();
+
+/* ─ NAV ───────────────────────────────────────────────────────── */
+const pageMeta={dashboard:['Dashboard','Ringkasan Wisma Dhaffa'],tenants:['Penghuni','Kelola data penghuni'],rooms:['Kamar','Manajemen kamar & fasilitas'],billing:['Tagihan','Kelola tagihan & pembayaran'],finance:['Keuangan','Laporan pemasukan & pengeluaran']};
+function go(page,el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const[t,s]=pageMeta[page];
+  document.getElementById('pt').textContent=t;
+  document.getElementById('ps').textContent=s;
+  ({dashboard:renderDash,tenants:renderTenants,rooms:renderRooms,billing:renderBills,finance:renderFinance})[page]();
+}
+
+/* ─ MODAL ─────────────────────────────────────────────────────── */
+function om(id){document.getElementById(id).classList.add('open')}
+function cm(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.ovl').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+/* ─ LOAD ──────────────────────────────────────────────────────── */
+async function loadAll(){
+  const[tenants,rooms,bills,expenses,stats]=await Promise.all(['/api/tenants','/api/rooms','/api/bills','/api/expenses','/api/stats'].map(u=>api(u)));
+  T=tenants;R=rooms;B=bills;E=expenses;S=stats;
+  // badges
+  document.getElementById('nb-t').textContent=T.length;
+  const ov=B.filter(b=>b.status!=='lunas'&&new Date(b.due_date)<new Date()).length;
+  const nbb=document.getElementById('nb-b');
+  nbb.style.display=ov?'':'none';nbb.textContent=ov;
+}
+async function reloadAll(){await loadAll();renderDash();toast('Data diperbarui','info')}
+
+/* ─ DASHBOARD ─────────────────────────────────────────────────── */
+async function renderDash(){
+  await loadAll();
+  document.getElementById('dm').innerHTML=`
+    <div class="metric m-blue"><div class="m-icon"><i class="ti ti-door"></i></div><div class="m-val">${S.rooms_occupied||0}/${S.rooms_total||0}</div><div class="m-label">Kamar terisi</div><div class="m-sub">${S.rooms_vacant||0} kosong</div></div>
+    <div class="metric m-teal"><div class="m-icon"><i class="ti ti-users"></i></div><div class="m-val">${S.tenants_active||0}</div><div class="m-label">Penghuni aktif</div></div>
+    <div class="metric m-green"><div class="m-icon"><i class="ti ti-cash"></i></div><div class="m-val" style="font-size:15px">${rp(S.income_this_month)}</div><div class="m-label">Pemasukan bulan ini</div></div>
+    <div class="metric m-amber"><div class="m-icon"><i class="ti ti-shopping-cart"></i></div><div class="m-val" style="font-size:15px">${rp(S.expenses_this_month)}</div><div class="m-label">Pengeluaran bulan ini</div></div>
+    <div class="metric m-${(S.net_this_month||0)>=0?'teal':'coral'}"><div class="m-icon"><i class="ti ti-wallet"></i></div><div class="m-val" style="font-size:15px">${rp(Math.abs(S.net_this_month||0))}</div><div class="m-label">Saldo bersih</div><div class="m-sub">${(S.net_this_month||0)>=0?'Surplus':'Defisit'}</div></div>
+    <div class="metric m-${(S.bills_overdue||0)>0?'coral':'green'}"><div class="m-icon"><i class="ti ti-alert-circle"></i></div><div class="m-val">${S.bills_overdue||0}</div><div class="m-label">Tagihan overdue</div><div class="m-sub">${S.bills_angsur||0} sedang angsur</div></div>
+  `;
+  // expiring
+  const soon=T.filter(t=>dl(t)<=14).sort((a,b)=>dl(a)-dl(b));
+  const el=document.getElementById('exp-list');
+  if(!soon.length){el.innerHTML='<div class="empty" style="padding:20px 10px"><i class="ti ti-circle-check" style="color:var(--green);opacity:.8"></i><span style="font-size:12px">Tidak ada sewa hampir berakhir</span></div>';}
+  else el.innerHTML=soon.map(t=>{
+    const d=dl(t),col=d<=3?'var(--coral-t)':d<=7?'var(--amber-t)':'var(--blue-t)';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="av ${t.av_color}" style="width:30px;height:30px;font-size:10px">${ini(t.name)}</div>
+        <div><div style="font-size:12px;font-weight:700">${t.name}</div><div style="font-size:10px;color:var(--t3)">Kamar ${t.room_num||'-'}</div></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:${col}">${d<=0?'Sudah berakhir':d+' hari'}</div>
+    </div>`;
+  }).join('');
+  // income chart
+  const now=new Date(),incMap={},expMap={};
+  (S.monthly_income||[]).forEach(m=>{const[mo,yr]=m.month.split('/');incMap[`${yr}-${mo}`]=m.total});
+  (S.monthly_expenses||[]).forEach(m=>{const[mo,yr]=m.month.split('/');expMap[`${yr}-${mo}`]=m.total});
+  const labels6=[],inc6=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;labels6.push(MONTHS[d.getMonth()]);inc6.push(incMap[k]||0);}
+  if(_ic)_ic.destroy();
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const gridCol=isDark?'rgba(255,255,255,.06)':'rgba(0,0,0,.05)';
+  const tickCol=isDark?'#4A5568':'#94A3B8';
+  _ic=new Chart(document.getElementById('ic'),{type:'bar',data:{labels:labels6,datasets:[{label:'Pemasukan',data:inc6,backgroundColor:'rgba(0,201,167,.8)',borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v>=1e6?(v/1e6).toFixed(0)+'jt':v,font:{size:10},color:tickCol},grid:{color:gridCol}},x:{grid:{display:false},ticks:{font:{size:10},color:tickCol}}}}});
+  // room status
+  document.getElementById('room-grid').innerHTML=R.map(r=>`<div class="rbox ${r.status}"><div class="rnum">${r.num}</div><div class="rsts">${r.status}</div></div>`).join('');
+}
+
+/* ─ TENANTS ───────────────────────────────────────────────────── */
+function renderTenants(){
+  const q=(document.getElementById('ts').value||'').toLowerCase();
+  const data=T.filter(t=>t.name.toLowerCase().includes(q)||(t.room_num||'').includes(q));
+  const g=document.getElementById('tgrid');
+  if(!data.length){g.innerHTML='<div class="empty"><i class="ti ti-users"></i>Belum ada penghuni</div>';return;}
+  g.innerHTML=data.map(t=>{
+    const d=dl(t);
+    const pp=pct(t.duration*30-Math.max(0,d),t.duration*30);
+    const col=d<=3?'#F43F5E':d<=7?'#F59E0B':'#00C9A7';
+    const circ=2*Math.PI*24,dash=circ*(1-pp/100);
+    return`<div class="tc" onclick="openDetail('${t.id}')">
+      <div class="tc-hd">
+        <div class="av ${t.av_color}">${ini(t.name)}</div>
+        <div style="flex:1"><div class="tc-name">${t.name}</div><div class="tc-rm">Kamar ${t.room_num||'-'} · ${t.room_type||'-'}</div></div>
+        <div>${d<0?'<span class="badge bg-red">Berakhir</span>':d<=7?'<span class="badge bg-amber">Hampir habis</span>':'<span class="badge bg-green">Aktif</span>'}</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-info">
+          <div class="tc-row"><span>Masuk</span><span>${fds(t.checkin)}</span></div>
+          <div class="tc-row"><span>Keluar</span><span>${fds(co(t))}</span></div>
+          <div class="tc-row"><span>Biaya</span><span>${rp(t.room_price)}/bln</span></div>
+        </div>
+        <div class="ring">
+          <svg width="58" height="58" viewBox="0 0 58 58">
+            <circle cx="29" cy="29" r="24" fill="none" stroke="var(--border2)" stroke-width="5"/>
+            <circle cx="29" cy="29" r="24" fill="none" stroke="${col}" stroke-width="5"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"
+              stroke-linecap="round" transform="rotate(-90 29 29)"
+              class="${d<=7&&d>=0?'pulse':''}"/>
+          </svg>
+          <div class="ring-c"><div class="ring-d" style="color:${col}">${Math.max(0,d)}</div><div class="ring-l">hari</div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openTenantModal(id=null){
+  const t=id?T.find(x=>x.id===id):null;
+  document.getElementById('mt-title').textContent=t?'Edit penghuni':'Tambah penghuni';
+  document.getElementById('t-id').value=t?.id||'';
+  document.getElementById('t-name').value=t?.name||'';
+  document.getElementById('t-phone').value=t?.phone||'';
+  document.getElementById('t-nik').value=t?.nik||'';
+  document.getElementById('t-checkin').value=t?.checkin||new Date().toISOString().split('T')[0];
+  document.getElementById('t-dur').value=t?.duration||1;
+  document.getElementById('t-notes').value=t?.notes||'';
+  const sel=document.getElementById('t-room');
+  const avail=R.filter(r=>r.status==='kosong'||(t&&t.room_id===r.id));
+  sel.innerHTML='<option value="">Pilih kamar...</option>'+avail.map(r=>`<option value="${r.id}" ${t&&t.room_id===r.id?'selected':''}>${r.num} — ${r.type} (${rp(r.price)}/bln)</option>`).join('');
+  om('m-tenant');
+}
+
+async function saveTenant(){
+  const id=document.getElementById('t-id').value;
+  const data={name:document.getElementById('t-name').value.trim(),phone:document.getElementById('t-phone').value.trim(),nik:document.getElementById('t-nik').value.trim(),room_id:document.getElementById('t-room').value,checkin:document.getElementById('t-checkin').value,duration:parseInt(document.getElementById('t-dur').value)||1,notes:document.getElementById('t-notes').value.trim()};
+  if(!data.name||!data.room_id||!data.checkin){toast('Nama, kamar, dan tanggal masuk wajib diisi','err');return;}
+  const r=id?await api(`/api/tenants/${id}`,'PUT',data):await api('/api/tenants','POST',data);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);cm('m-tenant');await loadAll();renderTenants();
+}
+
+function openDetail(id){
+  const t=T.find(x=>x.id===id);if(!t)return;
+  const d=dl(t);
+  const tb=B.filter(b=>b.tenant_id===id);
+  const unpaid=tb.filter(b=>b.status!=='lunas');
+  document.getElementById('m-detail-body').innerHTML=`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <div class="av ${t.av_color}" style="width:48px;height:48px;font-size:15px">${ini(t.name)}</div>
+      <div style="flex:1">
+        <div style="font-size:16px;font-weight:700">${t.name}</div>
+        <div style="font-size:12px;color:var(--t3)">${t.phone||'—'} · NIK: ${t.nik||'—'}</div>
+      </div>
+      ${d<0?'<span class="badge bg-red">Berakhir</span>':d<=7?'<span class="badge bg-amber">Hampir habis</span>':'<span class="badge bg-green">Aktif</span>'}
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><div class="ik">Kamar</div><div class="iv">${t.room_num} (${t.room_type})</div></div>
+      <div class="info-item"><div class="ik">Harga/bulan</div><div class="iv">${rp(t.room_price)}</div></div>
+      <div class="info-item"><div class="ik">Tanggal masuk</div><div class="iv">${fd(t.checkin)}</div></div>
+      <div class="info-item"><div class="ik">Tanggal keluar</div><div class="iv">${fd(co(t))}</div></div>
+      <div class="info-item"><div class="ik">Sisa sewa</div><div class="iv" style="color:${d<=7?'var(--coral-t)':'var(--green-t)'}">${d<=0?'Sudah berakhir':d+' hari lagi'}</div></div>
+      <div class="info-item"><div class="ik">Durasi</div><div class="iv">${t.duration} bulan</div></div>
+    </div>
+    ${t.notes?`<div style="font-size:12px;padding:8px 12px;background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:6px;color:var(--amber-t);margin-top:10px">${t.notes}</div>`:''}
+    <div class="divider"></div>
+    <div class="section-lbl">Tagihan terbaru</div>
+    ${!tb.length?'<div style="font-size:12px;color:var(--t3)">Belum ada tagihan</div>':tb.slice(0,4).map(b=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px">
+        <span style="color:var(--t2)">${b.type} — ${b.month_label}</span>
+        <span style="display:flex;gap:8px;align-items:center">${rp(b.amount)}<span class="badge ${b.status==='lunas'?'bg-green':b.status==='angsur'?'bg-orange':'bg-amber'}">${b.status}</span></span>
+      </div>`).join('')}
+  `;
+  document.getElementById('m-detail-wa').innerHTML=waBox(t,d,unpaid);
+  document.getElementById('d-del').onclick=()=>deleteTenant(id);
+  document.getElementById('d-edit').onclick=()=>{cm('m-detail');openTenantModal(id)};
+  om('m-detail');
+}
+
+function waBox(t,d,unpaid){
+  const nama=t.name.split(' ')[0];
+  const tgl=fd(co(t));
+  let msg=`Halo ${nama} 👋\n\nPemberitahuan dari *Wisma Dhaffa*:\n\n`;
+  if(d<=0) msg+=`⚠️ Masa sewa Anda telah *berakhir* (${tgl}).\nMohon segera konfirmasi perpanjangan.\n`;
+  else if(d<=7) msg+=`⏳ Masa sewa Anda berakhir dalam *${d} hari* (${tgl}).\n`;
+  else msg+=`📅 Masa sewa berakhir pada *${tgl}* (${d} hari lagi).\n`;
+  if(unpaid.length){
+    const tot=unpaid.reduce((s,b)=>s+b.amount-b.amount_paid,0);
+    msg+=`\n💳 Sisa tagihan belum lunas: *${rp(tot)}*\n`;
+    unpaid.forEach(b=>{
+      const sisa=b.amount-b.amount_paid;
+      msg+=`  • ${b.type} ${b.month_label}: ${rp(sisa)}${b.status==='angsur'?' (angsur)':''}\n`;
+    });
+  }
+  msg+=`\nTerima kasih 🙏\n_Wisma Dhaffa_`;
+  return`<div class="wabox">
+    <div class="wa-hd"><div class="wa-ico"><i class="ti ti-brand-whatsapp"></i></div><div class="wa-title">Notifikasi WhatsApp</div></div>
+    <textarea class="wa-msg" id="wa-msg" style="width:100%;border:1px solid #C8E6C9;border-radius:var(--r);background:var(--card);padding:10px 12px;font-size:12px;font-family:var(--f);resize:vertical;color:var(--t1)">${msg}</textarea>
+    <div class="wa-actions">
+      <button class="btn btn-sm" style="background:#25D366;border-color:#25D366;color:#fff;font-weight:700" onclick="sendWA('${t.phone}')"><i class="ti ti-brand-whatsapp"></i> Kirim via WA</button>
+    </div>
+  </div>`;
+}
+
+function sendWA(phone){
+  if(!phone){toast('Nomor telepon tidak tersedia','err');return;}
+  const msg=document.getElementById('wa-msg').value;
+  const p=phone.replace(/[\s\-\(\)]/g,'').replace(/^0/,'62');
+  window.open(`https://wa.me/${p}?text=${encodeURIComponent(msg)}`,'_blank');
+  toast('Membuka WhatsApp...','info');
+}
+
+async function deleteTenant(id){
+  if(!confirm('Hapus penghuni ini? Semua tagihan terkait ikut dihapus.'))return;
+  const r=await api(`/api/tenants/${id}`,'DELETE');
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);cm('m-detail');await loadAll();renderTenants();
+}
+
+/* ─ ROOMS ─────────────────────────────────────────────────────── */
+function renderRooms(){
+  const tbody=document.getElementById('rtbody');
+  if(!R.length){tbody.innerHTML='<tr><td colspan="8"><div class="empty">Belum ada kamar</div></td></tr>';return;}
+  tbody.innerHTML=R.map(r=>{
+    const ten=T.find(t=>t.room_id===r.id);
+    return`<tr>
+      <td><strong style="font-size:15px">${r.num}</strong></td>
+      <td><span class="badge ${r.type==='VIP'?'bg-violet':r.type==='Deluxe'?'bg-blue':'bg-gray'}">${r.type}</span></td>
+      <td style="color:var(--t3)">${r.floor}</td>
+      <td><strong>${rp(r.price)}</strong></td>
+      <td style="font-size:12px;color:var(--t2);max-width:180px">${r.facilities||'-'}</td>
+      <td><span class="badge ${r.status==='terisi'?'bg-red':'bg-green'}">${r.status}</span></td>
+      <td style="font-size:12px">${ten?`<div style="display:flex;align-items:center;gap:6px"><div class="av ${ten.av_color}" style="width:22px;height:22px;font-size:8px">${ini(ten.name)}</div>${ten.name}</div>`:'-'}</td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn btn-sm" onclick="openRoomModal('${r.id}')"><i class="ti ti-edit"></i></button>
+        <button class="btn btn-sm btn-danger" onclick="deleteRoom('${r.id}')"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function openRoomModal(id=null){
+  const r=id?R.find(x=>x.id===id):null;
+  document.getElementById('mr-title').textContent=r?'Edit kamar':'Tambah kamar';
+  document.getElementById('r-id').value=r?.id||'';
+  document.getElementById('r-num').value=r?.num||'';
+  document.getElementById('r-type').value=r?.type||'Standar';
+  document.getElementById('r-price').value=r?.price||'';
+  document.getElementById('r-floor').value=r?.floor||1;
+  document.getElementById('r-fac').value=r?.facilities||'';
+  om('m-room');
+}
+
+async function saveRoom(){
+  const id=document.getElementById('r-id').value;
+  const data={num:document.getElementById('r-num').value.trim(),type:document.getElementById('r-type').value,price:document.getElementById('r-price').value,floor:document.getElementById('r-floor').value,facilities:document.getElementById('r-fac').value.trim()};
+  if(!data.num||!data.price){toast('Nomor kamar dan harga wajib diisi','err');return;}
+  const r=id?await api(`/api/rooms/${id}`,'PUT',data):await api('/api/rooms','POST',data);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);cm('m-room');await loadAll();renderRooms();
+}
+
+async function deleteRoom(id){
+  if(!confirm('Hapus kamar ini?'))return;
+  const r=await api(`/api/rooms/${id}`,'DELETE');
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);await loadAll();renderRooms();
+}
+
+/* ─ BILLS ─────────────────────────────────────────────────────── */
+function renderBills(){
+  const q=(document.getElementById('bs').value||'').toLowerCase();
+  const sf=document.getElementById('bf').value;
+  const now=new Date();
+  const data=B.filter(b=>{
+    const nm=(b.tenant_name||'').toLowerCase();
+    return(!q||nm.includes(q))&&(!sf||b.status===sf);
+  });
+  const tbody=document.getElementById('btbody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="10"><div class="empty" style="padding:24px">Tidak ada tagihan</div></td></tr>';return;}
+  tbody.innerHTML=data.map(b=>{
+    const overdue=b.status!=='lunas'&&new Date(b.due_date)<now;
+    const sisa=b.amount-b.amount_paid;
+    const pp=pct(b.amount_paid,b.amount);
+    return`<tr>
+      <td><div style="font-weight:700">${b.tenant_name||'-'}</div></td>
+      <td style="color:var(--t3);font-size:12px">Km ${b.room_num||'-'}</td>
+      <td style="font-size:12px">${b.month_label}</td>
+      <td style="font-size:11px;color:var(--t2)">${b.type}</td>
+      <td><strong>${rp(b.amount)}</strong></td>
+      <td>
+        <div style="font-size:11px;font-weight:600;color:var(--green-t)">${rp(b.amount_paid)}</div>
+        ${b.status==='angsur'?`<div class="prog-bar" style="width:80px;margin-top:3px"><div class="prog-fill" style="width:${pp.toFixed(0)}%"></div></div>`:''}
+      </td>
+      <td><span class="badge ${b.status==='lunas'?'bg-green':b.status==='angsur'?'bg-orange':overdue?'bg-red':'bg-amber'}">${b.status==='lunas'?'Lunas':b.status==='angsur'?'Angsur':overdue?'Overdue':'Belum bayar'}</span></td>
+      <td style="font-size:12px;color:${overdue?'var(--coral-t)':'var(--t2)'}">${fd(b.due_date)}</td>
+      <td>${b.proof_file?`<a href="/uploads/${b.proof_file}" target="_blank" class="proof-link"><i class="ti ti-file" style="font-size:13px"></i> Lihat</a>`:'-'}</td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn btn-xs" title="Detail & kelola" onclick="openBillDetail('${b.id}')"><i class="ti ti-eye"></i></button>
+        <button class="btn btn-xs btn-danger" onclick="deleteBill('${b.id}')"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function openBillModal(){
+  const sel=document.getElementById('b-ten');
+  sel.innerHTML='<option value="">Pilih penghuni...</option>'+T.map(t=>`<option value="${t.id}">${t.name} (Km ${t.room_num})</option>`).join('');
+  const now=new Date();
+  document.getElementById('b-month').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const due=new Date(now);due.setDate(due.getDate()+7);
+  document.getElementById('b-due').value=due.toISOString().split('T')[0];
+  document.getElementById('b-amt').value='';document.getElementById('b-notes').value='';
+  om('m-bill');
+}
+
+function autoAmt(){
+  const tid=document.getElementById('b-ten').value;
+  const t=T.find(x=>x.id===tid);
+  if(t&&document.getElementById('b-type').value==='Sewa bulanan')document.getElementById('b-amt').value=t.room_price||'';
+}
+
+async function saveBill(){
+  const tid=document.getElementById('b-ten').value,amt=document.getElementById('b-amt').value;
+  if(!tid||!amt){toast('Penghuni dan nominal wajib diisi','err');return;}
+  const mv=document.getElementById('b-month').value;const[yr,mo]=mv.split('-');
+  const data={tenant_id:tid,type:document.getElementById('b-type').value,amount:amt,month_label:`${MONTHS[parseInt(mo)-1]} ${yr}`,due_date:document.getElementById('b-due').value,notes:document.getElementById('b-notes').value};
+  const r=await api('/api/bills','POST',data);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);cm('m-bill');await loadAll();renderBills();
+}
+
+function openBillDetail(id){
+  const b=B.find(x=>x.id===id);if(!b)return;
+  const now=new Date();
+  const overdue=b.status!=='lunas'&&new Date(b.due_date)<now;
+  const sisa=b.amount-b.amount_paid;
+  const pp=pct(b.amount_paid,b.amount);
+  const angs=b.angsuran||[];
+  document.getElementById('bd-body').innerHTML=`
+    <div class="info-grid">
+      <div class="info-item"><div class="ik">Penghuni</div><div class="iv">${b.tenant_name||'-'}</div></div>
+      <div class="info-item"><div class="ik">Kamar</div><div class="iv">${b.room_num||'-'}</div></div>
+      <div class="info-item"><div class="ik">Jenis</div><div class="iv">${b.type}</div></div>
+      <div class="info-item"><div class="ik">Bulan</div><div class="iv">${b.month_label}</div></div>
+      <div class="info-item"><div class="ik">Total tagihan</div><div class="iv" style="font-size:16px;color:var(--t1)">${rp(b.amount)}</div></div>
+      <div class="info-item"><div class="ik">Terbayar</div><div class="iv" style="color:var(--green-t)">${rp(b.amount_paid)}</div></div>
+      <div class="info-item"><div class="ik">Sisa</div><div class="iv" style="color:${sisa>0?'var(--coral-t)':'var(--green-t)'}">${rp(sisa)}</div></div>
+      <div class="info-item"><div class="ik">Status</div><div class="iv"><span class="badge ${b.status==='lunas'?'bg-green':b.status==='angsur'?'bg-orange':overdue?'bg-red':'bg-amber'}">${b.status==='lunas'?'Lunas':b.status==='angsur'?'Angsur':overdue?'Overdue':'Belum bayar'}</span></div></div>
+    </div>
+    ${b.status==='angsur'?`<div class="prog-wrap"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:4px"><span>Progress pembayaran</span><span>${pp.toFixed(0)}%</span></div><div class="prog-bar"><div class="prog-fill" style="width:${pp.toFixed(0)}%"></div></div></div>`:''}
+    <div class="divider"></div>
+    <div class="section-lbl">Ubah status</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-xs btn-green" onclick="chgStatus('${id}','lunas')"><i class="ti ti-check"></i> Lunas</button>
+      <button class="btn btn-xs btn-amber" onclick="openAngModal('${id}')"><i class="ti ti-coins"></i> Tambah angsuran</button>
+      <button class="btn btn-xs" onclick="chgStatus('${id}','belum bayar')"><i class="ti ti-refresh"></i> Reset belum bayar</button>
+    </div>
+    ${angs.length?`<div class="section-lbl">Riwayat angsuran</div>${angs.map(a=>`<div class="ang-item">
+      <div class="ang-left"><div class="ang-dot"></div><div>
+        <div style="font-weight:600">${rp(a.amount)}</div>
+        <div style="color:var(--t3);font-size:10px">${fd(a.paid_at)}${a.notes?' · '+a.notes:''}</div>
+      </div></div>
+      <button class="btn btn-xs btn-danger" onclick="delAng('${id}','${a.id}')"><i class="ti ti-trash"></i></button>
+    </div>`).join('')}`:''}
+    <div class="divider"></div>
+    <div class="section-lbl">Bukti pembayaran</div>
+    ${b.proof_file?`<div style="margin-bottom:8px"><a href="/uploads/${b.proof_file}" target="_blank" class="proof-chip"><i class="ti ti-file-check"></i>${b.proof_file}</a></div>`:''}
+    <div class="uarea" id="uu-${id}">
+      <input type="file" accept="image/*,.pdf" id="pi-${id}" onchange="uploadProof('${id}')">
+      <i class="ti ti-cloud-upload"></i>
+      <p>Klik / drag foto atau PDF bukti bayar (maks. 16MB)</p>
+    </div>
+  `;
+  om('m-bdetail');
+}
+
+async function chgStatus(bid,status){
+  const r=await api(`/api/bills/${bid}`,'PUT',{status});
+  if(r.error){toast(r.error,'err');return;}
+  toast(`Status diubah → ${status}`);await loadAll();renderBills();cm('m-bdetail');
+}
+
+function openAngModal(bid){
+  const b=B.find(x=>x.id===bid);if(!b)return;
+  document.getElementById('ang-bid').value=bid;
+  document.getElementById('ang-amt').value='';
+  document.getElementById('ang-notes').value='';
+  document.getElementById('ang-date').value=new Date().toISOString().split('T')[0];
+  const sisa=b.amount-b.amount_paid;
+  document.getElementById('ang-info').innerHTML=`
+    <div style="background:var(--orange-bg);border:1px solid var(--orange);border-radius:var(--r);padding:10px 12px;font-size:12px;color:var(--orange-t)">
+      <strong>${b.type} ${b.month_label}</strong> — Total: ${rp(b.amount)} · Terbayar: ${rp(b.amount_paid)} · <strong>Sisa: ${rp(sisa)}</strong>
+    </div>`;
+  cm('m-bdetail');om('m-ang');
+}
+
+async function saveAngsuran(){
+  const bid=document.getElementById('ang-bid').value;
+  const amt=document.getElementById('ang-amt').value;
+  if(!amt){toast('Nominal angsuran wajib diisi','err');return;}
+  const data={amount:amt,paid_at:document.getElementById('ang-date').value,notes:document.getElementById('ang-notes').value};
+  const r=await api(`/api/bills/${bid}/angsuran`,'POST',data);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message+` — status: ${r.status}`);cm('m-ang');await loadAll();renderBills();
+}
+
+async function delAng(bid,aid){
+  if(!confirm('Hapus catatan angsuran ini?'))return;
+  const r=await api(`/api/bills/${bid}/angsuran/${aid}`,'DELETE');
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);await loadAll();renderBills();cm('m-bdetail');
+}
+
+async function uploadProof(bid){
+  const inp=document.getElementById(`pi-${bid}`);
+  if(!inp?.files[0])return;
+  const fd=new FormData();fd.append('file',inp.files[0]);
+  const r=await api(`/api/bills/${bid}/proof`,'POST',fd);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);await loadAll();renderBills();cm('m-bdetail');
+}
+
+async function deleteBill(id){
+  if(!confirm('Hapus tagihan ini?'))return;
+  const r=await api(`/api/bills/${id}`,'DELETE');
+  toast(r.message);await loadAll();renderBills();
+}
+
+/* ─ FINANCE ────────────────────────────────────────────────────── */
+async function renderFinance(){
+  document.getElementById('fm').innerHTML=`
+    <div class="metric m-green"><div class="m-icon"><i class="ti ti-trending-up"></i></div><div class="m-val" style="font-size:15px">${rp(S.income_this_month)}</div><div class="m-label">Pemasukan bulan ini</div></div>
+    <div class="metric m-amber"><div class="m-icon"><i class="ti ti-trending-down"></i></div><div class="m-val" style="font-size:15px">${rp(S.expenses_this_month)}</div><div class="m-label">Pengeluaran bulan ini</div></div>
+    <div class="metric m-${(S.net_this_month||0)>=0?'teal':'coral'}"><div class="m-icon"><i class="ti ti-wallet"></i></div><div class="m-val" style="font-size:15px">${rp(Math.abs(S.net_this_month||0))}</div><div class="m-label">Saldo bersih</div><div class="m-sub">${(S.net_this_month||0)>=0?'Surplus':'Defisit'}</div></div>
+  `;
+  const now=new Date(),labels6=[],inc6=[],exp6=[];
+  const incMap={},expMap={};
+  (S.monthly_income||[]).forEach(m=>{const[mo,yr]=m.month.split('/');incMap[`${yr}-${mo}`]=m.total});
+  (S.monthly_expenses||[]).forEach(m=>{const[mo,yr]=m.month.split('/');expMap[`${yr}-${mo}`]=m.total});
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;labels6.push(MONTHS[d.getMonth()]);inc6.push(incMap[k]||0);exp6.push(expMap[k]||0);}
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const gc=isDark?'rgba(255,255,255,.06)':'rgba(0,0,0,.05)';
+  const tc=isDark?'#4A5568':'#94A3B8';
+  if(_fc)_fc.destroy();
+  _fc=new Chart(document.getElementById('fc'),{type:'bar',data:{labels:labels6,datasets:[{label:'Masuk',data:inc6,backgroundColor:'rgba(0,201,167,.8)',borderRadius:4},{label:'Keluar',data:exp6,backgroundColor:'rgba(245,158,11,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},color:tc,padding:10}}},scales:{y:{ticks:{callback:v=>v>=1e6?(v/1e6).toFixed(0)+'jt':v,font:{size:10},color:tc},grid:{color:gc}},x:{grid:{display:false},ticks:{font:{size:10},color:tc}}}}});
+  if(_bc)_bc.destroy();
+  _bc=new Chart(document.getElementById('bc'),{type:'doughnut',data:{labels:['Lunas','Angsur','Belum bayar'],datasets:[{data:[S.bills_paid,S.bills_angsur,S.bills_unpaid-(S.bills_angsur||0)],backgroundColor:['#22C55E','#FB923C','#F59E0B'],borderWidth:2,borderColor:isDark?'#1C2333':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},color:tc,padding:10}}}}});
+  // transactions
+  const all=[
+    ...B.filter(b=>b.amount_paid>0).map(b=>({date:b.paid_at?.split(' ')[0]||b.due_date,desc:(b.tenant_name||'-')+' — '+b.type+' '+b.month_label,cat:'Pembayaran',tp:'in',amt:b.amount_paid})),
+    ...E.map(e=>({date:e.expense_date,desc:e.description,cat:e.category||'Ops',tp:'out',amt:e.amount,eid:e.id}))
+  ].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,20);
+  document.getElementById('ttbody').innerHTML=all.map(tr=>`<tr>
+    <td style="font-size:12px;color:var(--t3)">${fd(tr.date)}</td>
+    <td>${tr.desc}</td>
+    <td><span class="badge bg-gray">${tr.cat}</span></td>
+    <td><span class="badge ${tr.tp==='in'?'bg-green':'bg-amber'}">${tr.tp==='in'?'Pemasukan':'Pengeluaran'}</span></td>
+    <td style="font-weight:700;color:${tr.tp==='in'?'var(--green-t)':'var(--amber-t)'}">${tr.tp==='in'?'+':'-'}${rp(tr.amt)}</td>
+    <td>${tr.eid?`<button class="btn btn-xs btn-danger" onclick="delExp('${tr.eid}')"><i class="ti ti-trash"></i></button>`:''}</td>
+  </tr>`).join('');
+}
+
+function openExpModal(){
+  document.getElementById('e-desc').value='';document.getElementById('e-amt').value='';
+  document.getElementById('e-date').value=new Date().toISOString().split('T')[0];
+  om('m-exp');
+}
+async function saveExp(){
+  const data={description:document.getElementById('e-desc').value.trim(),amount:document.getElementById('e-amt').value,expense_date:document.getElementById('e-date').value,category:document.getElementById('e-cat').value};
+  if(!data.description||!data.amount){toast('Keterangan dan nominal wajib diisi','err');return;}
+  const r=await api('/api/expenses','POST',data);
+  if(r.error){toast(r.error,'err');return;}
+  toast(r.message);cm('m-exp');await loadAll();renderFinance();
+}
+async function delExp(id){
+  if(!confirm('Hapus catatan ini?'))return;
+  const r=await api(`/api/expenses/${id}`,'DELETE');
+  toast(r.message);await loadAll();renderFinance();
+}
+
+/* ─ DATE ──────────────────────────────────────────────────────── */
+document.getElementById('tdate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* ─ INIT ──────────────────────────────────────────────────────── */
+(async()=>{
+  await loadAll();
+  renderDash();
+})();
+</script>
+</body>
+</html>
